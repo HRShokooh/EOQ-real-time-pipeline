@@ -16,9 +16,9 @@ supabase = create_client(
 
 def load_data():
     """Load data from CSV files"""
-    BASE_DIR = Path.home() / "Desktop"
-    products_df = pd.read_csv(BASE_DIR / "products.csv")
-    orders_df = pd.read_csv(BASE_DIR / "orders.csv")
+    current_dir = Path(__file__).parent
+    products_df = pd.read_csv(current_dir / "data/products.csv")
+    orders_df = pd.read_csv(current_dir / "data/orders.csv")
     
     # Convert dates to datetime
     orders_df['orderdate'] = pd.to_datetime(orders_df['orderdate'])
